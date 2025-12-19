@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Christmas Party Invitation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1a4a6e, #000814);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        .tree {
+            position: fixed;
+            bottom: -20px;
+            font-size: 300px;
+            z-index: 2;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.3));
+        }
+
+        .tree-left {
+            left: -50px;
+        }
+
+        .tree-right {
+            right: -50px;
+        }
+
+        .santa-ride {
+            position: fixed;
+            top: 15%;
+            left: -200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: flyAcross 12s linear infinite;
+            z-index: 3;
+            font-size: 60px;
+        }
+
+        @keyframes flyAcross {
+            from {
+                left: -200px;
+            }
+
+            to {
+                left: 100vw;
+            }
+        }
+
+        .invitation-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 3px solid #d4af37;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+            z-index: 10;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin: 0;
+            color: #ff4d4d;
+            text-shadow: 2px 2px #000;
+        }
+
+        .details {
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .requirement {
+            background: rgba(255, 77, 77, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px dashed #ff4d4d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="tree tree-left">🎄</div>
+    <div class="tree tree-right">🎄</div>
+
+    <div class="santa-ride">
+        <div style="margin-bottom: -20px;">🎅</div>
+        <div>🦌</div>
+    </div>
+
+    <div class="invitation-card">
+        <h1>Christmas Party!</h1>
+        <div class="details">
+            <p>📍 <strong>Location:</strong><br>Vincent's home at 1424 72nd St</p>
+            <p>⏰ <strong>Time:</strong><br>December 27, 2025<br>2:00 PM - 6:00 PM</p>
+        </div>
+        <div class="requirement">
+            🎁 Gift Exchange:<br>
+            Every kid is suggested to bring a gift<br>
+            (value less than $25)
+        </div>
+    </div>
+
+    <script>
+        const snowContainer = document.getElementById('snow');
+        for (let i = 0; i < 150; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            const size = Math.random() * 5 + 2 + 'px';
+            flake.style.width = size;
+            flake.style.height = size;
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flake.style.animationDelay = Math.random() * 5 + 's';
+            snowContainer.appendChild(flake);
+        }
+    </script>
+</body>
+
+</html>
